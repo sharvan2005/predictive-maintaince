@@ -50,3 +50,6 @@ wheels/
 # Temporary API request files
 machine.json
 sensor.json
+
+# Environment variables and secrets
+backend/.env

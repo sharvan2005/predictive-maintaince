@@ -72,6 +72,10 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: "--add-opens=java.base/java.net=ALL-UNNAMED"
 
+      # Pass the key from the host shell that runs 'docker compose up'.
+      # Never write the actual key value here; keep this file commit-safe.
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+
       SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/predictive_maintenance"
       SPRING_DATASOURCE_USERNAME: "pm_user"
       SPRING_DATASOURCE_PASSWORD: "pm_password"

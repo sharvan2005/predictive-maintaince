@@ -4,13 +4,18 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  config:
+    import:
+      - "optional:file:.env[.properties]"
+      - "optional:file:../.env[.properties]"
+      - "optional:file:backend/.env[.properties]"
   ai:
     google:
       genai:
         api-key: ${GEMINI_API_KEY}
         chat:
           options:
-            model: gemini-3.8-flash
+            model: gemini-3.5-flash-lite
   # ---------------------------------------------------------------------------
   # DataSource — PostgreSQL
   # Development defaults are intentionally documented here.
