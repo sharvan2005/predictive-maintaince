@@ -6,6 +6,7 @@ import com.pmp.predictivemaintenance.ai.dto.ConversationResponse;
 
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.repository.jdbc.JdbcChatMemoryRepository;
+import org.springframework.ai.chat.messages.MessageType;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -57,6 +58,10 @@ public class ConversationService {
         List<ConversationMessage> messages =
                 chatMemory.get(conversationId)
                         .stream()
+                        .filter(message ->
+                                message.getMessageType() == MessageType.USER
+                                        || message.getMessageType() == MessageType.ASSISTANT
+                        )
                         .map(message -> new ConversationMessage(
                                 message.getMessageType().name(),
                                 message.getText()

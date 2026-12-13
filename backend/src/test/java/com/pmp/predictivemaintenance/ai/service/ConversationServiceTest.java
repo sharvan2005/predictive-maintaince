@@ -14,6 +14,8 @@ import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.repository.jdbc.JdbcChatMemoryRepository;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.messages.AssistantMessage;
+import org.springframework.ai.chat.messages.SystemMessage;
+import org.springframework.ai.chat.messages.ToolResponseMessage;
 
 import java.util.List;
 import java.util.UUID;
@@ -260,7 +262,29 @@ class ConversationServiceTest {
         verifyNoInteractions(chatMemory);
     }
 
-    // Test 13: Reject invalid ID during existence check
+    // Test 13: Filter out internal SYSTEM and TOOL messages
+
+    @Test
+    void shouldFilterOutSystemAndToolMessages() {
+
+        when(chatMemory.get(CONVERSATION_ID))
+                .thenReturn(List.of(
+                        new SystemMessage("System prompt"),
+                        new UserMessage("Analyze M001"),
+                        ToolResponseMessage.builder().responses(List.of()).build(),
+                        new AssistantMessage("M001 is healthy.")
+                ));
+
+        ConversationResponse response =
+                conversationService.getConversation(CONVERSATION_ID);
+
+        assertThat(response.messageCount()).isEqualTo(2);
+        assertThat(response.messages()).hasSize(2);
+        assertThat(response.messages().get(0).role()).isEqualTo("USER");
+        assertThat(response.messages().get(1).role()).isEqualTo("ASSISTANT");
+    }
+
+    // Test 14: Reject invalid ID during existence check
 
     @Test
     void shouldRejectInvalidConversationIdDuringExistenceCheck() {
