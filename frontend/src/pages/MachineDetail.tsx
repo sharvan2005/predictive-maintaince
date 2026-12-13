@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, Activity, Thermometer, Zap, Droplets } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowLeft, Activity, Thermometer, Zap, Droplets, Bot } from 'lucide-react'
 import { getMachine, getLatestTelemetry, getLatestPrediction, getActiveAlerts, getExplanations, getTelemetryHistory } from '../services/api'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts'
 
 export function MachineDetail({ machineId, onBack }: { machineId: string, onBack: () => void }) {
+    const navigate = useNavigate()
     const { data: machine } = useQuery({ queryKey: ['machine', machineId], queryFn: () => getMachine(machineId) })
     const { data: telemetry } = useQuery({ queryKey: ['latestTelemetry', machineId], queryFn: () => getLatestTelemetry(machineId) })
     const { data: prediction } = useQuery({ queryKey: ['latestPrediction', machineId], queryFn: () => getLatestPrediction(machineId) })
@@ -30,6 +32,14 @@ export function MachineDetail({ machineId, onBack }: { machineId: string, onBack
                 <div>
                     <h2 className="text-3xl font-bold tracking-tight">{machine.machineName}</h2>
                     <p className="text-muted-foreground mt-1">{machine.machineCode} • {machine.location}</p>
+                    <button
+                        type="button"
+                        onClick={() => navigate(`/copilot?machineCode=${encodeURIComponent(machine.machineCode)}`)}
+                        className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary text-secondary-foreground text-xs font-medium border border-border hover:bg-secondary/80 transition-colors"
+                    >
+                        <Bot className="h-3.5 w-3.5" />
+                        <span>Ask AI Copilot</span>
+                    </button>
                 </div>
                 {activeAlert && (
                     <div className="bg-destructive/10 border border-destructive/20 text-destructive px-4 py-3 rounded-lg max-w-md">
