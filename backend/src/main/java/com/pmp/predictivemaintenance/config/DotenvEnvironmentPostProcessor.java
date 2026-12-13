@@ -72,7 +72,9 @@ public class DotenvEnvironmentPostProcessor implements EnvironmentPostProcessor,
             if (dotenvProps.containsKey("GEMINI_API_KEY")) {
                 String key = (String) dotenvProps.get("GEMINI_API_KEY");
                 dotenvProps.put("spring.ai.google.genai.api-key", key);
+                dotenvProps.put("spring.ai.google.genai.embedding.api-key", key);
                 System.setProperty("spring.ai.google.genai.api-key", key);
+                System.setProperty("spring.ai.google.genai.embedding.api-key", key);
             }
             environment.getPropertySources().addFirst(new MapPropertySource("dotenvFileProperties", dotenvProps));
         }
