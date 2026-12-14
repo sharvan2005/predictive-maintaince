@@ -13,4 +13,5 @@ import java.util.UUID;
 public interface PredictionRepository extends JpaRepository<Prediction, UUID> {
     Page<Prediction> findByMachineId(UUID machineId, Pageable pageable);
     List<Prediction> findTop1ByMachineIdOrderByTsDesc(UUID machineId);
+    List<Prediction> findTop300ByMachineIdOrderByTsDesc(UUID machineId);
 }

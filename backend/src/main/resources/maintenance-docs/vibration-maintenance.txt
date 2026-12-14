@@ -1,0 +1,29 @@
+INDUSTRIAL MACHINE VIBRATION MAINTENANCE GUIDE
+
+Purpose:
+This guide describes basic inspection procedures for abnormal
+vibration in industrial rotating machines.
+
+Common causes:
+1. Shaft misalignment.
+2. Mechanical imbalance.
+3. Bearing wear or damage.
+4. Loose mounting bolts.
+5. Excessive operating load.
+
+Inspection procedure:
+1. Check whether the machine is securely mounted.
+2. Inspect mounting bolts for looseness.
+3. Check for unusual noise.
+4. Inspect the coupling and shaft alignment.
+5. Review vibration measurements and compare them
+   with the machine's established baseline.
+
+Recommended maintenance:
+If abnormal vibration persists, arrange an inspection
+by a qualified maintenance technician.
+
+Safety:
+Isolate the machine and follow the site's lockout/tagout
+procedure before physical inspection.
+Never touch rotating components while the machine is running.

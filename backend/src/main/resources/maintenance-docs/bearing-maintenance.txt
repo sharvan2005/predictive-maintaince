@@ -1,0 +1,28 @@
+INDUSTRIAL BEARING MAINTENANCE GUIDE
+
+Purpose:
+This guide describes basic bearing inspection and maintenance.
+
+Common warning signs:
+1. Unusual bearing noise.
+2. Increased operating temperature.
+3. Excessive vibration.
+4. Lubricant leakage.
+5. Increased friction.
+
+Inspection procedure:
+1. Review bearing temperature measurements.
+2. Check for unusual sounds.
+3. Inspect lubrication condition.
+4. Check for contamination.
+5. Review vibration trends.
+
+Recommended maintenance:
+Use the manufacturer's recommended lubricant.
+Follow the specified lubrication interval.
+Replace damaged bearings only through an
+approved maintenance procedure.
+
+Safety:
+Follow machine isolation procedures before inspection.
+Only qualified personnel should perform bearing replacement.

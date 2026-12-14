@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Activity, Server, AlertTriangle, LayoutDashboard, Settings } from 'lucide-react'
+import { Activity, Server, AlertTriangle, Bot, LayoutDashboard, Settings } from 'lucide-react'
 import { useSSE } from '../../hooks/useSSE'
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -31,6 +31,10 @@ export function Layout({ children }: { children: ReactNode }) {
                     <NavLink to="/alerts" className={navLinkClass}>
                         <AlertTriangle className="h-4 w-4" />
                         Alerts
+                    </NavLink>
+                    <NavLink to="/copilot" className={navLinkClass}>
+                        <Bot className="h-4 w-4" />
+                        AI Copilot
                     </NavLink>
                     <NavLink to="/settings" className={navLinkClass + " mt-auto"}>
                         <Settings className="h-4 w-4" />

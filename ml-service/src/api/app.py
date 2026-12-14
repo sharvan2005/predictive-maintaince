@@ -1,8 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from src.inference.predictor import PredictiveMaintenanceModel
+from src.inference.forecaster import forecast_machine_health
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -206,4 +207,82 @@ def predict(request: PredictRequest):
         raise HTTPException(
             status_code=500,
             detail="Internal inference error"
+        )
+
+
+# ---------------------------------------------------------
+# Future Health Forecasting API
+# ---------------------------------------------------------
+
+
+class HealthObservationInput(BaseModel):
+    timestamp: str
+    health_score: Optional[float] = None
+
+
+class ForecastRequest(BaseModel):
+    machine_code: str
+    observations: List[HealthObservationInput]
+    horizon_minutes: int = 15
+    steps: int = 5
+
+
+class HealthPointOutput(BaseModel):
+    timestamp: str
+    health_score: float
+
+
+class ForecastResponse(BaseModel):
+    machine_code: str
+    available: bool
+    status: str
+    reason: Optional[str] = None
+    model_name: str
+    horizon_minutes: int
+    latest_health_score: Optional[float] = None
+    latest_observation_timestamp: Optional[str] = None
+    predicted_health_score: Optional[float] = None
+    estimated_health_change: Optional[float] = None
+    trend: Optional[str] = None
+    stable_threshold: Optional[float] = None
+    slope_per_minute: Optional[float] = None
+    holdout_mae: Optional[float] = None
+    sample_count: int
+    invalid_sample_count: int = 0
+    historical_start_timestamp: Optional[str] = None
+    historical_end_timestamp: Optional[str] = None
+    generated_at: str
+    historical_points: List[HealthPointOutput] = []
+    forecast_points: List[HealthPointOutput] = []
+
+
+@app.post(
+    "/forecast",
+    response_model=ForecastResponse,
+)
+def forecast_health(request: ForecastRequest):
+    if request.horizon_minutes <= 0 or request.horizon_minutes > 120:
+        raise HTTPException(
+            status_code=400,
+            detail="horizon_minutes must be between 1 and 120.",
+        )
+    if request.steps <= 0 or request.steps > 30:
+        raise HTTPException(
+            status_code=400,
+            detail="steps must be between 1 and 30.",
+        )
+
+    try:
+        result = forecast_machine_health(
+            machine_code=request.machine_code,
+            observations=[obs.model_dump() for obs in request.observations],
+            horizon_minutes=request.horizon_minutes,
+            steps=request.steps,
+        )
+        return ForecastResponse(**result)
+    except Exception as e:
+        print(f"Forecast error: {e}")
+        raise HTTPException(
+            status_code=500,
+            detail="Internal forecasting error",
         )

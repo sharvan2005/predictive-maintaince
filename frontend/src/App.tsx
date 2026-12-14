@@ -5,6 +5,7 @@ import { MachineDetail } from './pages/MachineDetail'
 import { MachinesList } from './pages/MachinesList'
 import { Alerts } from './pages/Alerts'
 import { Settings } from './pages/Settings'
+import { AiCopilot } from './pages/AiCopilot'
 
 function MachineDetailRoute() {
     const { machineId } = useParams()
@@ -25,6 +26,7 @@ function App() {
             <Route path="/machines" element={<MachinesList />} />
             <Route path="/machines/:machineId" element={<MachineDetailRoute />} />
             <Route path="/alerts" element={<Alerts />} />
+            <Route path="/copilot" element={<AiCopilot />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
         </Layout>
