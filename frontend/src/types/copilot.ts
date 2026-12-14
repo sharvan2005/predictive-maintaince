@@ -71,11 +71,38 @@ export interface CopilotApiError {
     retryable: boolean;
 }
 
+export interface HealthScorePoint {
+    timestamp: string;
+    healthScore: number;
+}
+
+export interface MachineForecastResponse {
+    machineCode: string;
+    available: boolean;
+    status: string;
+    reason?: string | null;
+    stale: boolean;
+    latestHealthScore?: number | null;
+    latestObservationTimestamp?: string | null;
+    historicalPoints: HealthScorePoint[];
+    forecastPoints: HealthScorePoint[];
+    horizonMinutes: number;
+    predictedHealthScore?: number | null;
+    estimatedHealthChange?: number | null;
+    trend?: 'IMPROVING' | 'STABLE' | 'DECLINING' | string | null;
+    modelName: string;
+    sampleCount: number;
+    holdoutMae?: number | null;
+    historicalStartTimestamp?: string | null;
+    historicalEndTimestamp?: string | null;
+    generatedAt: string;
+}
+
 /**
  * Extension point for future machine-health forecasting integration.
- * Kept as a typed contract for when the forecasting API becomes available.
  */
 export interface MachineForecastExtension {
     machineCode: string;
     available: boolean;
+    forecast?: MachineForecastResponse;
 }

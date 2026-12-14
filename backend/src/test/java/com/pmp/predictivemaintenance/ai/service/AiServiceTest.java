@@ -1,6 +1,7 @@
 
 package com.pmp.predictivemaintenance.ai.service;
 
+import com.pmp.predictivemaintenance.ai.tools.MachineForecastTool;
 import com.pmp.predictivemaintenance.ai.tools.MaintenanceKnowledgeTool;
 import com.pmp.predictivemaintenance.ai.tools.MachineHealthTool;
 
@@ -31,6 +32,7 @@ class AiServiceTest {
 
     private MachineHealthTool machineHealthTool;
     private MaintenanceKnowledgeTool maintenanceKnowledgeTool;
+    private MachineForecastTool machineForecastTool;
 
     private ChatMemory chatMemory;
 
@@ -50,6 +52,8 @@ class AiServiceTest {
         maintenanceKnowledgeTool =
                 mock(MaintenanceKnowledgeTool.class);
 
+        machineForecastTool = mock(MachineForecastTool.class);
+
         chatMemory = mock(ChatMemory.class);
 
         when(chatClientBuilder.build()).thenReturn(chatClient);
@@ -58,6 +62,7 @@ class AiServiceTest {
                 chatClientBuilder,
                 machineHealthTool,
                 maintenanceKnowledgeTool,
+                machineForecastTool,
                 chatMemory
         );
     }
@@ -230,7 +235,8 @@ class AiServiceTest {
 
         when(requestSpec.tools(
                 machineHealthTool,
-                maintenanceKnowledgeTool
+                maintenanceKnowledgeTool,
+                machineForecastTool
         )).thenReturn(requestSpec);
 
         when(requestSpec.call()).thenReturn(callSpec);
@@ -252,7 +258,8 @@ class AiServiceTest {
 
         verify(requestSpec).tools(
                 machineHealthTool,
-                maintenanceKnowledgeTool
+                maintenanceKnowledgeTool,
+                machineForecastTool
         );
 
         // Verify the conversation memory advisor is registered.

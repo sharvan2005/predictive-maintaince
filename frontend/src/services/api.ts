@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { Machine, Telemetry, Prediction, Alert, ShapExplanation } from '../types';
+import type { Machine, Telemetry, Prediction, Alert, ShapExplanation } from '../types';
+import type { MachineForecastResponse } from '../types/copilot';
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081/api/v1';
 
@@ -64,5 +65,13 @@ export const resolveAlert = async (alertId: string): Promise<Alert> => {
 
 export const getExplanations = async (machineId: string, predictionId: string): Promise<ShapExplanation[]> => {
     const { data } = await api.get(`/machines/${machineId}/predictions/${predictionId}/explanations`);
+    return data;
+};
+
+export const getMachineForecast = async (machineCode: string): Promise<MachineForecastResponse> => {
+    const { data } = await api.get<MachineForecastResponse>(
+        `/machines/${encodeURIComponent(machineCode)}/forecast`,
+        { timeout: 15_000 }
+    );
     return data;
 };

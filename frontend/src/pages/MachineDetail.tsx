@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Activity, Thermometer, Zap, Droplets, Bot } from 'lucide-react'
 import { getMachine, getLatestTelemetry, getLatestPrediction, getActiveAlerts, getExplanations, getTelemetryHistory } from '../services/api'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts'
+import { FutureHealthForecast } from '../components/machine/FutureHealthForecast'
 
 export function MachineDetail({ machineId, onBack }: { machineId: string, onBack: () => void }) {
     const navigate = useNavigate()
@@ -117,6 +118,7 @@ export function MachineDetail({ machineId, onBack }: { machineId: string, onBack
                     )}
                 </div>
             </div>
+            <FutureHealthForecast machineCode={machine.machineCode} />
         </div>
     )
 }

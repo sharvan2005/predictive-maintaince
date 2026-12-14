@@ -1,6 +1,7 @@
 
 package com.pmp.predictivemaintenance.ai.service;
 
+import com.pmp.predictivemaintenance.ai.tools.MachineForecastTool;
 import com.pmp.predictivemaintenance.ai.tools.MaintenanceKnowledgeTool;
 import com.pmp.predictivemaintenance.ai.tools.MachineHealthTool;
 
@@ -39,10 +40,13 @@ public class AiService {
 
     private final MaintenanceKnowledgeTool maintenanceKnowledgeTool;
 
+    private final MachineForecastTool machineForecastTool;
+
     public AiService(
             ChatClient.Builder chatClientBuilder,
             MachineHealthTool machineHealthTool,
             MaintenanceKnowledgeTool maintenanceKnowledgeTool,
+            MachineForecastTool machineForecastTool,
             ChatMemory chatMemory) {
 
         this.chatClient = chatClientBuilder.build();
@@ -50,6 +54,8 @@ public class AiService {
         this.machineHealthTool = machineHealthTool;
 
         this.maintenanceKnowledgeTool = maintenanceKnowledgeTool;
+
+        this.machineForecastTool = machineForecastTool;
 
         this.chatMemory = chatMemory;
     }
@@ -109,6 +115,13 @@ public class AiService {
                                maintenance recommendations, and safety
                                precautions.
 
+                            3. getMachineHealthForecast:
+                               Retrieves the baseline future machine-health
+                               trend forecast (predicted future health score,
+                               estimated change, trend IMPROVING/STABLE/DECLINING,
+                               forecast horizon, and model name) from
+                               historical prediction records.
+
                             TOOL USAGE RULES:
 
                             - When answering questions about a specific
@@ -130,6 +143,19 @@ public class AiService {
                               actual machine condition using getMachineHealth,
                               then search the maintenance knowledge base
                               using the relevant symptoms or fault type.
+
+                            - When answering questions about future health,
+                              expected health trends, or predicted future
+                              health scores, use the getMachineHealthForecast
+                              tool. Never calculate or invent a forecast
+                              yourself.
+
+                            - Clearly distinguish observed health scores
+                              from predicted future health scores, report
+                              the forecast horizon and model name, note if
+                              the forecast is unavailable or based on stale
+                              data, and never invent remaining useful life
+                              (RUL) or future failure dates.
 
                             - Do not call tools unnecessarily for greetings
                               or general questions about your capabilities.
@@ -299,10 +325,11 @@ public class AiService {
                             conversationId
                     ))
 
-                    // Register machine-health and RAG tools.
+                    // Register machine-health, RAG, and forecasting tools.
                     .tools(
                             machineHealthTool,
-                            maintenanceKnowledgeTool
+                            maintenanceKnowledgeTool,
+                            machineForecastTool
                     )
 
                     .call()

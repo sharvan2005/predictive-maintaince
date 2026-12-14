@@ -2,8 +2,10 @@
 package com.pmp.predictivemaintenance.ai.service;
 
 import com.pmp.predictivemaintenance.ai.rag.DocumentRetrievalService;
+import com.pmp.predictivemaintenance.ai.tools.MachineForecastTool;
 import com.pmp.predictivemaintenance.ai.tools.MachineHealthTool;
 import com.pmp.predictivemaintenance.ai.tools.MaintenanceKnowledgeTool;
+import com.pmp.predictivemaintenance.prediction.service.HealthForecastService;
 import com.pmp.predictivemaintenance.machine.Machine;
 import com.pmp.predictivemaintenance.machine.MachineStatus;
 import com.pmp.predictivemaintenance.machine.repository.MachineRepository;
@@ -62,7 +64,8 @@ public class AiServiceManualIT {
     @Import({
             AiService.class,
             MachineHealthTool.class,
-            MaintenanceKnowledgeTool.class
+            MaintenanceKnowledgeTool.class,
+            MachineForecastTool.class
     })
     static class TestConfig {
 
@@ -98,6 +101,11 @@ public class AiServiceManualIT {
             ).thenReturn(List.of());
 
             return mock;
+        }
+
+        @Bean
+        public HealthForecastService healthForecastService() {
+            return Mockito.mock(HealthForecastService.class);
         }
 
         // ---------------------------------------------------------
